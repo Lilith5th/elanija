@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Elanija walkthrough</title>
+<meta name="claude:search" content="Interactive 3D walkthrough of the living room, dining area, kitchen and hall of apartment D17, Fox 28. The visitor walks around in first person like in a game, with keyboard, mouse or touch, jumps between rooms and follows their position on a small floor plan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#2b221c;color:#fbf6f0;font:16px/1.5 Jost,"Century Gothic",system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}#view:active{cursor:grabbing}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}button:focus-visible{outline:3px solid #f0a37c;outline-offset:2px}
+#intro{position:fixed;inset:0;display:flex;align-items:flex-end;padding:clamp(20px,6vw,72px);background:linear-gradient(#2b221c22,#2b221cee);transition:opacity .6s}
+.in #intro{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+#intro>div{max-width:560px}h1{font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:500;margin:0 0 10px;text-wrap:balance}#intro p{margin:0 0 22px;max-width:46ch}
+#go{background:#a84c26;padding:12px 26px;border-radius:4px;font-weight:500;font-size:18px}#go:disabled{background:#5b4a3f;cursor:default}
+#load{margin-top:16px;font-size:14px}#load[hidden]{display:none}#track{height:4px;background:#ffffff33;margin-bottom:6px}#bar{height:100%;width:0;background:#f0a37c}
+nav,#map,#hint,#pad{position:fixed;opacity:0;pointer-events:none;transition:opacity .5s}.in nav,.in #map,.in #pad{opacity:1;pointer-events:auto}
+nav{left:16px;right:16px;top:14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}nav button{flex:none;background:#2b221ccc;padding:0 16px;border-radius:4px}nav button:hover{background:#a84c26}
+#map{right:16px;bottom:16px;background:#fbf6f0e6;border-radius:4px;padding:8px;line-height:0}#plan{width:clamp(120px,19vw,210px);height:auto;cursor:pointer}
+.in #hint{opacity:1}#hint{left:16px;bottom:16px;background:#2b221ccc;padding:10px 16px;border-radius:4px;max-width:min(60vw,440px)}.in #hint.off{opacity:0}
+#pad{display:none;left:22px;bottom:26px;width:112px;height:112px;border-radius:50%;background:#2b221c88;border:2px solid #ffffff55;touch-action:none}#pad i{position:absolute;left:34px;top:34px;width:40px;height:40px;border-radius:50%;background:#fbf6f0}
+.t{display:none}@media(pointer:coarse){#pad{display:block}.k{display:none}.t{display:inline}#hint{bottom:152px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="3D view of the apartment"></canvas>
+<nav id="rooms" aria-label="Rooms"></nav><div id="map"><canvas id="plan" aria-label="Floor plan with your position"></canvas></div>
+<div id="hint"><span class="k">Drag to look around. Walk with W A S D or the arrow keys, or click the floor.</span><span class="t">Drag to look around. Walk with the round pad, or tap the floor.</span></div>
+<div id="pad" aria-label="Walk"><i></i></div>
+<div id="intro"><div><h1>Elanija, Fox 28, apartment D17</h1><p>Walk through the living room, dining area, kitchen and hall. This is a 3D visualisation: the view outside is illustrative, and the bedrooms, bathrooms and terrace are not open yet.</p>
+<button id="go" disabled>Loading the apartment</button><div id="load"><div id="track"><div id="bar"></div></div><span id="mb"></span></div></div></div>
+<script src="app.js"></script></body></html>
